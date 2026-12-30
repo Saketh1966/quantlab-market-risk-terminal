@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantLab v2 — Public-Market Portfolio Risk</title>
+  <script src="/assets/plotly.min.js"></script>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #0f766e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: #0f172a; color: #f8fafc; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { margin: 0; font-size: 20px; }
+    .banner { font-size: 12px; background: rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 6px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px 22px 48px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 15px; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    input, select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>QuantLab v2 — Public-Market Portfolio Risk Terminal</h1>
+      <div style="font-size:12px; color:#99f6e4;">Kenneth French Daily 10-Industry &amp; FF5 Factors · Zero-Lookahead Walk-Forward &amp; Ledoit-Wolf Risk</div>
+    </div>
+    <div class="banner">Research Portfolio Risk Only · Net 10 bps Cost · Zero Return Promises</div>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Held-Out LW Sharpe</div><div class="kpi-val" id="kpiLwSharpe">—</div></div>
+      <div class="kpi"><div class="kpi-label">Held-Out EW Sharpe</div><div class="kpi-val" id="kpiEwSharpe">—</div></div>
+      <div class="kpi"><div class="kpi-label">LW Max Drawdown</div><div class="kpi-val" id="kpiLwMdd">—</div></div>
+      <div class="kpi"><div class="kpi-label">95% VaR Exceedance</div><div class="kpi-val" id="kpiVar">—</div></div>
+      <div class="kpi"><div class="kpi-label">LW FF5 Mkt Beta</div><div class="kpi-val" id="kpiBeta">—</div></div>
+      <div class="kpi"><div class="kpi-label">Ann Turnover</div><div class="kpi-val" id="kpiTurn">—</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Held-Out Net Cumulative Wealth (Rebased = 100, 10 bps Cost)</h2>
+        <div id="wealthChart" style="height:280px;"></div>
+      </div>
+      <div class="card">
+        <h2>FF5 OLS Factor Betas &amp; Sector Weights</h2>
+        <div id="betaChart" style="height:280px;"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0;">Out-of-Sample Summary &amp; Crisis Stress Replay</h2>
+          <button type="button" class="btn" id="exportWeightsBtn">Download Weights CSV</button>
+        </div>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Strategy</th><th>Ann Ret</th><th>Vol</th><th>Sharpe</th><th>Max DD</th><th>GFC '08</th><th>COVID '20</th></tr></thead>
+          <tbody id="stratBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Factor Shock Scenario Calculator (Research Sensitivity)</h2>
+        <form id="stressForm" style="display:flex; gap:8px; flex-wrap:wrap; align-items:end;">
+          <div><label style="font-size:11px; display:block;">Strategy</label>
+            <select id="stressStrat"><option value="ledoit_wolf_min_var">Ledoit-Wolf MinVar</option><option value="equal_weight">Equal Weight</option><option value="sample_min_var">Sample MinVar</option></select>
+          </div>
+          <div><label style="font-size:11px; display:block;">Mkt Shock %</label><input type="number" id="mktShock" value="-15" style="width:80px;"/></div>
+          <div><label style="font-size:11px; display:block;">HML Shock %</label><input type="number" id="hmlShock" value="-4" style="width:80px;"/></div>
+          <button type="submit" class="btn" id="stressBtn">Compute Impact</button>
+        </form>
+        <div id="stressOut" style="margin-top:12px; font-size:13px; color:#334155;">Click Compute Impact to simulate linear FF5 factor sensitivity.</div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

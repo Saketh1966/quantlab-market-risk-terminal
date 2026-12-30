@@ -1,0 +1,16 @@
+seed: 42
+
+dataset:
+  name: "Kenneth French Data Library (FF5 Daily Factors + 10 Industry Portfolios)"
+  url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+  license: "Kenneth French Research Library Public Terms (Academic/Research Use Only)"
+
+backtest:
+  start_date: "2005-01-01"
+  end_date: "2026-12-31"
+  val_split_end: "2016-12-31"
+  lookback_days: 252
+  rebalance_freq_days: 21
+  transaction_cost_bps: 10.0
+  max_weight_cap: 0.30
+  var_confidence: 0.95

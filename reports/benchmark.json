@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-12-30T13:19:34+00:00",
+  "ff5_audit": {
+    "file": "F-F_Research_Data_5_Factors_2x3_daily.csv",
+    "sha256": "6726f60d0a31f183e39ca98bada261e76c0f91bad9352c06553a754f88d39fd5",
+    "parsed_rows": 15940,
+    "missing_sentinel_cells": 0,
+    "nan_rows_dropped": 0,
+    "start_date": "1963-07-01",
+    "end_date": "2026-10-30"
+  },
+  "ind10_audit": {
+    "file": "10_Industry_Portfolios_Daily.csv",
+    "sha256": "df0215dd30c79904f80af4090b5efb0bf2e89b3d5d59669211f1ecf883b4c0d4",
+    "parsed_rows": 26360,
+    "missing_sentinel_cells": 0,
+    "nan_rows_dropped": 0,
+    "start_date": "1926-07-01",
+    "end_date": "2026-10-30"
+  },
+  "heldout_range": "2017-01-03 .. 2026-10-30",
+  "tcost_bps_one_way": 10.0,
+  "max_weight_cap": 0.3,
+  "strategies": {
+    "equal_weight": {
+      "validation": {
+        "days": 2769,
+        "ann_return_pct": 9.23,
+        "ann_vol_pct": 19.6,
+        "sharpe_net": 0.495,
+        "max_drawdown_pct": -52.7
+      },
+      "heldout": {
+        "days": 2471,
+        "ann_return_pct": 13.34,
+        "ann_vol_pct": 17.47,
+        "sharpe_net": 0.659,
+        "max_drawdown_pct": -36.63
+      },
+      "annualized_turnover_pct": 15.66,
+      "var_95_check": {
+        "expected_rate": 0.05,
+        "heldout_exceedance_rate": 0.053,
+        "heldout_days": 2471
+      }
+    },
+    "sample_min_var": {
+      "validation": {
+        "days": 2769,
+        "ann_return_pct": 10.01,
+        "ann_vol_pct": 15.81,
+        "sharpe_net": 0.617,
+        "max_drawdown_pct": -39.94
+      },
+      "heldout": {
+        "days": 2471,
+        "ann_return_pct": 9.8,
+        "ann_vol_pct": 14.69,
+        "sharpe_net": 0.537,
+        "max_drawdown_pct": -31.84
+      },
+      "annualized_turnover_pct": 57.2,
+      "var_95_check": {
+        "expected_rate": 0.05,
+        "heldout_exceedance_rate": 0.0522,
+        "heldout_days": 2471
+      }
+    },
+    "ledoit_wolf_min_var": {
+      "validation": {
+        "days": 2769,
+        "ann_return_pct": 9.98,
+        "ann_vol_pct": 15.81,
+        "sharpe_net": 0.614,
+        "max_drawdown_pct": -40.05
+      },
+      "heldout": {
+        "days": 2471,
+        "ann_return_pct": 9.64,
+        "ann_vol_pct": 14.69,
+        "sharpe_net": 0.527,
+        "max_drawdown_pct": -31.89
+      },
+      "annualized_turnover_pct": 57.46,
+      "var_95_check": {
+        "expected_rate": 0.05,
+        "heldout_exceedance_rate": 0.0534,
+        "heldout_days": 2471
+      }
+    }
+  },
+  "ff5_attribution_heldout": {
+    "equal_weight": {
+      "ann_alpha_bps": -14.8,
+      "alpha_tstat": -0.11,
+      "r_squared": 0.9488,
+      "betas": {
+        "Mkt-RF": 0.917,
+        "SMB": 0.06,
+        "HML": 0.124,
+        "RMW": 0.027,
+        "CMA": 0.085
+      }
+    },
+    "sample_min_var": {
+      "ann_alpha_bps": -183.9,
+      "alpha_tstat": -0.87,
+      "r_squared": 0.7977,
+      "betas": {
+        "Mkt-RF": 0.738,
+        "SMB": -0.013,
+        "HML": 0.021,
+        "RMW": 0.134,
+        "CMA": 0.294
+      }
+    },
+    "ledoit_wolf_min_var": {
+      "ann_alpha_bps": -201.1,
+      "alpha_tstat": -0.96,
+      "r_squared": 0.8044,
+      "betas": {
+        "Mkt-RF": 0.741,
+        "SMB": -0.011,
+        "HML": 0.021,
+        "RMW": 0.132,
+        "CMA": 0.295
+      }
+    }
+  },
+  "crisis_stress_observed": {
+    "equal_weight": {
+      "gfc_2008_cum_return_pct": -45.45,
+      "covid_2020_cum_return_pct": -36.22
+    },
+    "sample_min_var": {
+      "gfc_2008_cum_return_pct": -34.12,
+      "covid_2020_cum_return_pct": -31.8
+    },
+    "ledoit_wolf_min_var": {
+      "gfc_2008_cum_return_pct": -34.17,
+      "covid_2020_cum_return_pct": -31.85
+    }
+  },
+  "limitations": [
+    "Kenneth French 10-Industry portfolios are broad daily capitalization-weighted indices without real order-book depth or next-open execution fills.",
+    "Ledoit-Wolf covariance and sample minimum-variance weights rely strictly on 252-day trailing returns (< t) and exclude transaction market-impact beyond flat 10 bps turnover fees.",
+    "Research portfolio risk terminal only; no real brokerage orders or return guarantees."
+  ]
+}
