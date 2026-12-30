@@ -1,0 +1,28 @@
+{
+  "project": "quantlab-market-risk-terminal",
+  "project_number": 14,
+  "status": "VERIFIED_REAL_DATA",
+  "repo_url": "https://github.com/Saketh1966/quantlab-market-risk-terminal",
+  "impl_sha": "8d462c0397f3c46e8ba915b84508d097642cb42f",
+  "dataset_sha256": {
+    "ff5_daily": "6726f60d0a31f183e39ca98bada261e76c0f91bad9352c06553a754f88d39fd5",
+    "ind10_daily": "df0215dd30c79904f80af4090b5efb0bf2e89b3d5d59669211f1ecf883b4c0d4"
+  },
+  "metrics": {
+    "heldout_ew_sharpe": 0.659,
+    "heldout_lw_sharpe": 0.527,
+    "heldout_ew_vol_pct": 17.47,
+    "heldout_lw_vol_pct": 14.69,
+    "gfc_2008_ew_pct": -45.45,
+    "gfc_2008_lw_pct": -34.17,
+    "lw_var_exceedance_rate": 0.0534,
+    "pytest_passed": 2,
+    "ruff_errors": 0,
+    "playwright_console_errors": 0
+  },
+  "cv_bullets": [
+    "Built zero-lookahead 10-Industry walk-forward backtester (DuckDB+SciPy) across 26,360 daily Kenneth French rows.",
+    "Cut held-out volatility (17.47% to 14.69%) and GFC drawdown (-45.45% to -34.17%) via Ledoit-Wolf shrinkage.",
+    "Verified 95% VaR exceedances (5.22%-5.34%), FF5 OLS betas, weight CSV export, ruff, pytest (2/2), Playwright UI."
+  ]
+}
